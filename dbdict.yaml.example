@@ -1,0 +1,47 @@
+# dbdict 配置文件
+# 详细说明见 README.md
+# 使用方法：复制本文件为 dbdict.yaml，并填入实际值
+# cp dbdict.yaml.example dbdict.yaml
+
+# 数据字典默认输出文件
+database: data_dictionary.db
+
+# AI 配置（供 ask 命令使用）
+ai:
+  provider: openai              # openai | anthropic
+  api_key: ${DBDICT_AI_API_KEY} # 支持环境变量引用，不硬编码密码
+  base_url:                     # 可选，OpenAI 兼容 API 自定义地址
+  model: gpt-4o                 # 可选，默认 gpt-4o / claude-sonnet-4-6-20250514
+
+# 数据源定义
+# type: mysql | postgresql | sqlite | pdm
+# 密码用 ${ENV_VAR} 引用环境变量，避免明文存储
+sources:
+  - name: example_db
+    type: postgresql
+    host: 127.0.0.1
+    port: 5432
+    database: your_database
+    schema: public
+    user: your_user
+    password: ${YOUR_DB_PASSWORD}
+
+  # ——— 示例：MySQL ———
+  # - name: 金蝶ERP
+  #   type: mysql
+  #   host: 192.168.1.10
+  #   port: 3306
+  #   database: kingdee
+  #   user: root
+  #   password: ${KINGDEE_DB_PASSWORD}
+
+  # ——— 示例：SQLite ———
+  # - name: 本地SQLite
+  #   type: sqlite
+  #   source: /path/to/your.db
+
+  # ——— 示例：PDM ———
+  # - name: PDM模型
+  #   type: pdm
+  #   source: /path/to/pdm/files
+  #   pattern: "*.pdm"
